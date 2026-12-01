@@ -1,0 +1,66 @@
+
+@import "tailwindcss";
+
+/* Global design foundation */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Core interface */
+  --color-background: #0b1210;
+  --color-card: #18201d;
+  --color-card-secondary: #1d2722;
+  --color-border: #2a3933;
+
+  /* Primary accent */
+  --color-primary: #a8d65e;
+
+  /* Metric identities */
+  --color-temperature: #f5b942;
+  --color-humidity: #56b4e9;
+  --color-light: #f4d35e;
+  --color-noise: #b084f5;
+  --color-occupancy: #6ea8fe;
+  --color-energy: #b084f5;
+  --color-ai: #b7e36a;
+
+  /* Text hierarchy */
+  --color-text-primary: #f1f5f2;
+  --color-text-secondary: #b0bbb3;
+  --color-text-muted: #849188;
+
+  /* Status colours */
+  --color-success: #6fcf97;
+  --color-information: #56b4e9;
+  --color-medium: #f4d35e;
+  --color-warning: #f5a742;
+  --color-critical: #ef6461;
+}
+
+html {
+  min-width: 320px;
+  background-color: var(--color-background);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background-color: #a8d65e40;
+  color: #ffffff;
+}
+
