@@ -1,4 +1,4 @@
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 import sys
@@ -9,7 +9,7 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_PATH = os.path.join(PROJECT_ROOT, "src")
 sys.path.insert(0, SRC_PATH)
 
-from database import fetch_sensor_readings
+from database import fetch_sensor_readings, insert_sensor_reading
 from comfort_score import calculate_comfort_score
 from anomaly_detection import detect_anomalies
 from recommendation_engine import generate_recommendations
@@ -343,5 +343,47 @@ def get_alerts():
         }), 500
 
 
+from flask import request
+
+@app.route("/api/sensor-data", methods=["POST"])
+def receive_sensor_data():
+    try:
+        data = request.get_json()
+
+        if not data:
+            return jsonify({
+                "status": "error",
+                "message": "No JSON data received."
+            }), 400
+
+        insert_sensor_reading(
+            temperature=float(data["temperature"]),
+            humidity=float(data["humidity"]),
+            light_intensity=float(data.get("light_intensity", 0)),
+            occupancy=int(data["occupancy"]),
+            noise_level=float(data["noise_level"]),
+            energy_consumption=float(data.get("energy_consumption", 0)),
+            data_source="real"
+        )
+
+        return jsonify({
+            "status": "success",
+            "message": "ESP32 sensor data saved successfully."
+        }), 201
+
+    except (KeyError, TypeError, ValueError) as error:
+        return jsonify({
+            "status": "error",
+            "message": str(error)
+        }), 400
+
+    except Exception:
+        app.logger.exception("Failed to save ESP32 sensor data")
+
+        return jsonify({
+            "status": "error",
+            "message": "Unable to save sensor data."
+        }), 500
+    
 if __name__ == "__main__":
-    app.run(debug=True, host="127.0.0.1", port=5000)
+    app.run(debug=True, host="0.0.0.0", port=5000)
