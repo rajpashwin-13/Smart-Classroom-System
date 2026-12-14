@@ -119,19 +119,20 @@ def insert_sensor_reading(
 
 
 # 3. Retrieve recent sensor readings
-def fetch_sensor_readings(limit=10):
+def fetch_sensor_readings(limit=10, data_source="real"):
     connection = get_connection()
     cursor = connection.cursor(dictionary=True)
 
     query = """
         SELECT *
         FROM sensor_readings
+        WHERE data_source = %s
         ORDER BY timestamp DESC, id DESC
         LIMIT %s
     """
 
     try:
-        cursor.execute(query, (limit,))
+        cursor.execute(query, (data_source, limit))
         return cursor.fetchall()
 
     finally:

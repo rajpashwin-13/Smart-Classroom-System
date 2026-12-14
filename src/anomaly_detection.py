@@ -17,13 +17,12 @@ def detect_anomalies():
     df = pd.DataFrame(readings)
 
     features = [
-        "temperature",
-        "humidity",
-        "light_intensity",
-        "occupancy",
-        "noise_level",
-        "energy_consumption"
-    ]
+    "temperature",
+    "humidity",
+    "light_intensity",
+    "occupancy",
+    "noise_level"
+]
 
     X = df[features]
 
