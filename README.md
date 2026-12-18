@@ -162,9 +162,15 @@ Make sure the ESP32 and backend server are connected to the same accessible netw
 
 The hardware and software components have been successfully integrated, implemented and demonstrated as part of the final project evaluation.
 
+
 ## Team
 
-Developed by **Ashwin Raj P & Team**
+- **Ashwin Raj P** — Team Lead
+- Ashin K
+- Arjun Bhaskar
+- Adithya N Poojari
+
+**Project Guide:** Mr. Sharad Shandi Ravi
 
 Department of CSE (AI & ML)  
 AJ Institute of Engineering and Technology, Mangaluru  
