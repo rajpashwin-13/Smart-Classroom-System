@@ -65,9 +65,10 @@ Smart-Classroom-System/
 │   └── schema.sql
 ├── frontend/
 ├── hardware/
-│   └── smart_classroom/
-│       └── smart_classroom.ino
+│   └── smart_classroom.ino
+├── images/
 ├── src/
+├── .env.example
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -91,8 +92,10 @@ pip install -r requirements.txt
 ### 3. Set up MySQL
 
 - Create the `smart_classroom` database.
-- Import `database/schema.sql`.
-- Configure your database credentials in a local `.env` file.
+- Import `database/schema.sql` into the new database.
+- Create a copy of `.env.example` and rename it to `.env`.
+- Update the database credentials in the `.env` file.
+- Make sure the MySQL server is running.
 
 ### 4. Start the backend
 
@@ -114,11 +117,12 @@ Open the local URL displayed in the terminal.
 
 ### 6. Set up the ESP32
 
-- Open `hardware/smart_classroom/smart_classroom.ino` in Arduino IDE.
+- Open `hardware/smart_classroom.ino` in Arduino IDE.
 - Install the ESP32 board package and DHT sensor library.
 - Connect the sensors according to the GPIO table.
 - Update the Wi-Fi credentials and backend server IP address.
 - Upload the code to the ESP32.
+- Open the Serial Monitor at 115200 baud to verify sensor readings.
 
 Make sure the ESP32 and backend server are connected to the same accessible network.
 
