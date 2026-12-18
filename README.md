@@ -137,9 +137,26 @@ Make sure the ESP32 and backend server are connected to the same accessible netw
 - Multi-classroom monitoring
 - Cloud deployment
 
+## Project Screenshots
+
+### Hardware Setup
+![Hardware Setup](images/hardware_setup.jpeg)
+
+### Dashboard Overview
+![Dashboard Overview](images/dashboard_overview.png)
+
+### Environmental Analysis
+![Environmental Analysis](images/environmental_analysis.png)
+
+### AI Insights
+![AI Insights](images/ai_insights.png)
+
+### Alerts and Anomalies
+![Alerts and Anomalies](images/alerts_and_anomalies.png)
+
 ## Project Status
 
-Hardware and software integration completed. The project has been successfully demonstrated to our guide and evaluators.
+The hardware and software components have been successfully integrated, implemented and demonstrated as part of the final project evaluation.
 
 ## Team
 
