@@ -1,73 +1,106 @@
 # Smart Classroom Comfort & Energy Optimization System
 
-A mini project developed by a team of four students at AJ Institute of Engineering and Technology.
+A fifth-semester mini project developed by a team of four AIML students at AJ Institute of Engineering and Technology, Mangaluru (2026–27).
 
-The project focuses on monitoring classroom conditions such as temperature, humidity, light, noise and occupancy. Based on these readings, the system analyses classroom comfort, detects unusual patterns and provides suggestions through a web dashboard.
+## About the Project
 
-Currently, the system uses simulated sensor data. Hardware integration using ESP32 and sensors is planned as the next phase.
+The idea behind this project is to monitor classroom conditions and understand how comfortable the classroom environment is for students.
 
-## Technologies Used
+We use an ESP32 connected to sensors to collect temperature, humidity, light, noise and motion readings. These readings are sent to a Flask backend over Wi-Fi and stored in a MySQL database.
 
-- **Frontend:** React, Vite, Tailwind CSS
-- **Backend:** Python, Flask
-- **Database:** MySQL
-- **Machine Learning:** Scikit-learn
-- **Data Processing:** Pandas, NumPy
-- **Charts:** Recharts
+The system calculates a comfort score, detects unusual readings using Isolation Forest and provides recommendations through a React dashboard.
+
+We initially developed and tested the software using simulated data before integrating the actual hardware.
 
 ## Features
 
-- Classroom environmental monitoring
-- Comfort score calculation
+- Real-time sensor data collection using ESP32
+- Classroom comfort score calculation
 - Anomaly detection using Isolation Forest
-- Energy-related data analysis
-- Occupancy analysis
-- Automatic recommendations
-- Alerts for unusual conditions
-- Dashboard with charts and summaries
+- Motion-based occupancy monitoring
+- Energy-related analysis
+- Recommendations based on classroom conditions
+- Interactive dashboard with charts and alerts
+
+## Tech Stack
+
+- **Frontend:** React, Vite, Tailwind CSS, Recharts
+- **Backend:** Python, Flask
+- **Database:** MySQL
+- **Machine Learning:** Scikit-learn (Isolation Forest)
+- **Data Processing:** Pandas, NumPy
+- **Hardware:** ESP32, Arduino IDE
+- **Communication:** Wi-Fi, HTTP REST API
+
+## Hardware Used
+
+| Component | Purpose | GPIO |
+|---|---|---|
+| ESP32 | Sensor data collection and transmission | — |
+| DHT11 | Temperature and humidity | 4 |
+| Sound sensor | Relative noise level | 34 |
+| PIR sensor | Motion detection | 26 |
+| LDR sensor | Light detection | 27 |
+
+## How It Works
+
+```text
+Sensors → ESP32 → Flask API → MySQL
+                      ↓
+             Comfort Score & ML
+                      ↓
+               React Dashboard
+```
+
+The ESP32 sends sensor readings to the backend approximately every 5 seconds. The backend processes the readings, calculates comfort scores and detects anomalies. The results are displayed on the dashboard.
 
 ## Project Structure
 
 ```text
 Smart-Classroom-System/
 ├── backend/
-├── database/
 ├── dashboard/
 ├── data/
+├── database/
+│   └── schema.sql
 ├── frontend/
+├── hardware/
+│   └── smart_classroom/
+│       └── smart_classroom.ino
 ├── src/
+├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
 ## Running the Project
 
-**1. Clone the repository**
+### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/rajpashwin-13/Smart-Classroom-System.git
 cd Smart-Classroom-System
 ```
 
-**2. Install Python dependencies**
+### 2. Install Python dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**3. Configure MySQL**
+### 3. Set up MySQL
 
 - Create the `smart_classroom` database.
-- Run the SQL script in `database/schema.sql`.
-- Add your database credentials to a local `.env` file.
+- Import `database/schema.sql`.
+- Configure your database credentials in a local `.env` file.
 
-**4. Start the backend**
+### 4. Start the backend
 
 ```bash
 python backend/app.py
 ```
 
-**5. Start the frontend**
+### 5. Start the frontend
 
 Open another terminal:
 
@@ -77,19 +110,41 @@ npm install
 npm run dev
 ```
 
-Open the local URL shown in the terminal.
+Open the local URL displayed in the terminal.
 
-## Current Status
+### 6. Set up the ESP32
 
-- Software prototype completed.
-- Dashboard and backend connected to MySQL.
-- Testing currently uses simulated readings.
-- ESP32 and sensor integration is yet to be done.
+- Open `hardware/smart_classroom/smart_classroom.ino` in Arduino IDE.
+- Install the ESP32 board package and DHT sensor library.
+- Connect the sensors according to the GPIO table.
+- Update the Wi-Fi credentials and backend server IP address.
+- Upload the code to the ESP32.
 
-## Note
+Make sure the ESP32 and backend server are connected to the same accessible network.
 
-The current readings are simulated. Actual classroom measurements will be added during the hardware implementation phase.
+## Current Limitations
+
+- Energy consumption is currently simulated and not measured directly.
+- Light and noise readings are not calibrated to lux and decibels.
+- The PIR sensor detects motion rather than the actual number of people.
+
+## Future Improvements
+
+- Actual energy consumption monitoring
+- Automatic control of lights and fans
+- Improved sensor accuracy
+- Occupancy counting
+- Multi-classroom monitoring
+- Cloud deployment
+
+## Project Status
+
+Hardware and software integration completed. The project has been successfully demonstrated to our guide and evaluators.
 
 ## Team
 
-Developed by Ashwin Raj & Team, as part of the 5th-semester mini project.
+Developed by **Ashwin Raj P & Team**
+
+Department of CSE (AI & ML)  
+AJ Institute of Engineering and Technology, Mangaluru  
+Academic Year 2026–27
