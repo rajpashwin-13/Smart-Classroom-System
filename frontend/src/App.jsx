@@ -2251,7 +2251,7 @@ function App() {
               </div>
 
               <span className="rounded-md border border-[#D5B56B]/15 bg-[#D5B56B]/[0.06] px-3 py-1.5 text-[10px] text-[#D5B56B]">
-                DEMO DATA
+                REAL TIME DATA
               </span>
             </div>
 
